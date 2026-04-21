@@ -163,9 +163,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
       height: 44px;
-      border-radius: 14px;
       border: 1px solid var(--border-soft);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-dark);
@@ -175,8 +173,19 @@
 
     .burger-button {
       display: none;
+      width: 44px;
+      border-radius: 14px;
       flex-direction: column;
       gap: 4px;
+    }
+
+    .theme-toggle {
+      min-width: 86px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
 
     .burger-button span {
@@ -438,7 +447,7 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">🌙</button>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">Dark</button>
           <div class="user-badge">{{ username }}</div>
         </div>
       </div>
@@ -474,7 +483,7 @@
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
       localStorage.setItem(themeStorageKey, theme);
-      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      themeToggle.textContent = theme === "dark" ? "Light" : "Dark";
     }
 
     const savedTheme = localStorage.getItem(themeStorageKey);

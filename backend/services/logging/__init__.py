@@ -1,33 +1,30 @@
 import logging
-import sys
+from datetime import datetime
 from os import mkdir
 from os.path import isdir
 
-from datetime import datetime
 
 if not isdir("logging"):
     mkdir("logging")
+
 date = datetime.now().strftime("%Y-%m-%d.txt")
 
-def get_logger(name=__file__, file=f'logging/{date}', encoding='utf-8'):
+
+def get_logger(name=__file__, file=f"logging/{date}", encoding="utf-8"):
     log = logging.getLogger(name)
+
+    if log.handlers:
+        return log
+
     log.setLevel(logging.DEBUG)
+    log.propagate = False
 
-    formatter = logging.Formatter('[%(asctime)s] %(filename)s:%(lineno)d %(levelname)-8s %(message)s')
+    formatter = logging.Formatter(
+        "[%(asctime)s] %(filename)s:%(lineno)d %(levelname)-8s %(message)s"
+    )
 
-    fh = logging.FileHandler(file, encoding=encoding)
-    fh.setFormatter(formatter)
-    log.addHandler(fh)
-
-    sh = logging.StreamHandler(stream=sys.stdout)
-    sh.setFormatter(formatter)
-    log.addHandler(sh)
+    file_handler = logging.FileHandler(file, encoding=encoding)
+    file_handler.setFormatter(formatter)
+    log.addHandler(file_handler)
 
     return log
-
-if __name__ == '__main__':
-    get_logger().debug('foo')
-    log.debug('bar')
-
-    print('')
-    print('foo')

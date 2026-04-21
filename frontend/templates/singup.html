@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/static/style/style.css">
 </head>
 <body>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">🌙</button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">Dark</button>
     <main>
         <h1>Введите ваше имя</h1>
         <input type="text" id="nameInput" placeholder="Например: Анна" autocomplete="off">
@@ -25,7 +25,7 @@
         function applyTheme(theme) {
             document.documentElement.dataset.theme = theme;
             localStorage.setItem(themeStorageKey, theme);
-            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
         }
 
         applyTheme(savedTheme || preferredTheme);
