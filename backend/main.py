@@ -6,8 +6,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 import sys
-
-from services import ipAdress
+import logging
+from services import ipAdress,logging
 
 app = FastAPI()
 templating = Jinja2Templates(directory="frontend/templates")
@@ -40,5 +40,5 @@ if __name__ == "__main__":
     # Важно: host="0.0.0.0" делает сервер видимым в сети
     # Используйте порт 8000, чтобы избежать конфликта с AirPlay на Mac (порт 5000)
     port = 9999
-    print(f"Starting server on http://{ipAdress.get_ip_address()}:{port}")
+    logging.get_logger().info(f"Starting server on http://{ipAdress.get_ip_address()}:{port}")
     uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
