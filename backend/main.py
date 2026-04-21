@@ -24,15 +24,14 @@ app.add_middleware(
 def home(request: Request):
     return templating.TemplateResponse(
         request=request,
-        name="index.html",
+        name="singup.html",
         context={
             "request": request,
-            "message": "hello"
         }
     )
-app.post("/api/data")
+app.post("/register_user")
 def receive_data(data: dict):
-    return {"status": "success", "received": data}
+    return print('user resiter')
     
     
     
