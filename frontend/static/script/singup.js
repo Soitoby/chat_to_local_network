@@ -55,14 +55,14 @@ function submitName() {
         },
         body: JSON.stringify({ name: name })
     })
-    .then(response => response.json())
-    .then(data => {
-        console.log('Успех:', data);
-        window.location.href = '/chats';
-    })
-    .catch(error => {
-        console.error('Ошибка:', error);
-    });
+        .then(response => response.json())
+        .then(data => {
+            console.log('Успех:', data);
+            window.location.href = '/chats';
+        })
+        .catch(error => {
+            console.error('Ошибка:', error);
+        });
 }
 
 // Обработчик нажатия на кнопку
@@ -80,4 +80,21 @@ nameInput.addEventListener('keypress', function (event) {
 nameInput.addEventListener('input', function () {
     messageDiv.className = 'message';
     messageDiv.textContent = '';
+});
+const themeToggle = document.getElementById('themeToggle');
+const themeStorageKey = 'college-chat-theme';
+const savedTheme = localStorage.getItem(themeStorageKey);
+const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(themeStorageKey, theme);
+    themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
+}
+
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });

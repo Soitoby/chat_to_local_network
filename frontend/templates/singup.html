@@ -17,23 +17,7 @@
     </main>
     <script src="/static/script/singup.js"></script>
     <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const themeStorageKey = 'college-chat-theme';
-        const savedTheme = localStorage.getItem(themeStorageKey);
-        const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-        function applyTheme(theme) {
-            document.documentElement.dataset.theme = theme;
-            localStorage.setItem(themeStorageKey, theme);
-            themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
-        }
-
-        applyTheme(savedTheme || preferredTheme);
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-        });
     </script>
 </body>
 </html>
