@@ -20,6 +20,7 @@ MAX_HISTORY_MESSAGES = 100
 app = FastAPI()
 templating = Jinja2Templates(directory=str(FRONTEND_DIR / "templates"))
 app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR / "static")), name="static")
+logger = logging.get_logger()
 
 app.add_middleware(
     CORSMiddleware,
@@ -64,9 +65,11 @@ def load_messages() -> list[dict]:
     try:
         raw_data = json.loads(MESSAGE_FILE.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
+        logger.warning("Failed to load message history from storage")
         return []
 
     if isinstance(raw_data, list):
+        logger.info("Loaded message history from list storage")
         return [message for message in raw_data if isinstance(message, dict)]
 
     if isinstance(raw_data, dict):
@@ -81,6 +84,7 @@ def load_messages() -> list[dict]:
                     "time": payload.get("time", ""),
                 }
             )
+        logger.info("Loaded message history from dict storage")
         return messages
 
     return []
@@ -92,15 +96,18 @@ def save_messages(messages: list[dict]) -> None:
         json.dumps(messages[-MAX_HISTORY_MESSAGES:], ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
+    logger.debug("Saved message history")
 
 
 @app.get("/")
 def redirect_to_signup() -> RedirectResponse:
+    logger.info("GET / -> redirect to /singup")
     return RedirectResponse("/singup")
 
 
 @app.get("/singup")
 def home(request: Request):
+    logger.info("GET /singup from %s", request.client.host if request.client else "unknown")
     return templating.TemplateResponse(
         request=request,
         name="singup.html",
@@ -110,7 +117,10 @@ def home(request: Request):
 
 @app.get("/chats")
 def chats(request: Request, username: Optional[str] = Cookie(None)):
+    client_host = request.client.host if request.client else "unknown"
+    logger.info("GET /chats from %s for user=%s", client_host, username or "anonymous")
     if not username:
+        logger.info("Redirect anonymous user from /chats to /singup")
         return RedirectResponse("/singup")
 
     return templating.TemplateResponse(
@@ -123,17 +133,9 @@ def chats(request: Request, username: Optional[str] = Cookie(None)):
         },
     )
 
-
-@app.get("/hello")
-async def read_user(username: Optional[str] = Cookie(None)):
-    if username:
-        return {"message": f"Привет, {username}!"}
-    return {"message": "Я тебя не знаю, куки пусты"}
-
-
 @app.post("/register_user")
 async def receive_data(data: shemas.Register, response: Response):
-    logging.get_logger().info(f"user {data.name} singup")
+    logger.info("POST /register_user for user=%s", data.name)
     response.set_cookie(
         key="username",
         value=getattr(data, "name", None),
@@ -146,12 +148,14 @@ async def receive_data(data: shemas.Register, response: Response):
 
 @app.websocket("/ws")
 async def websocket_chat(websocket: WebSocket):
+    client_host = websocket.client.host if websocket.client else "unknown"
+    logger.info("WebSocket /ws connect from %s", client_host)
     await manager.connect(websocket)
 
     try:
-        await websocket.send_json(
-            {"type": "history", "messages": load_messages()[-MAX_HISTORY_MESSAGES:]}
-        )
+        history = load_messages()[-MAX_HISTORY_MESSAGES:]
+        await websocket.send_json({"type": "history", "messages": history})
+        logger.info("Sent %s history messages to %s", len(history), client_host)
 
         while True:
             payload = await websocket.receive_json()
@@ -162,20 +166,25 @@ async def websocket_chat(websocket: WebSocket):
             }
 
             if not message["text"]:
+                logger.warning("Ignored empty WebSocket message from %s", client_host)
                 continue
 
             messages = load_messages()
             messages.append(message)
             save_messages(messages)
+            logger.info(
+                "Broadcast WebSocket message from user=%s client=%s",
+                message["user"],
+                client_host,
+            )
             await manager.broadcast_json({"type": "message", "message": message})
     except WebSocketDisconnect:
+        logger.info("WebSocket /ws disconnect from %s", client_host)
         manager.disconnect(websocket)
 
 
 if __name__ == "__main__":
     port = 9999
     host = "0.0.0.0"
-    logging.get_logger().info(
-        f"Starting server on http://{ipAdress.get_ip_address()}:{port}"
-    )
+    logger.info(f"Starting server on http://{ipAdress.get_ip_address()}:{port}")
     uvicorn.run("main:app", host=host, port=port, reload=True)
