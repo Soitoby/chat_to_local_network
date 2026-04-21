@@ -6,11 +6,12 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    
     padding: 20px;
+    color: var(--text-color);
 }
 
 main {
@@ -23,6 +24,12 @@ main {
     max-width: 500px;
     width: 100%;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+html[data-theme="dark"] main {
+    background: linear-gradient(145deg, #261d1a 0%, #181312 100%);
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 main:hover {
@@ -54,15 +61,32 @@ input {
     font-weight: 500;
 }
 
+html[data-theme="dark"] input {
+    background-color: #201917;
+    color: #F4EBE2;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.24),
+        0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
 input:focus {
     background-color: #FFFFFF;
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03),
         0 0 0 3px rgba(245, 230, 211, 0.4);
 }
 
+html[data-theme="dark"] input:focus {
+    background-color: #271f1d;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22),
+        0 0 0 3px rgba(240, 165, 109, 0.22);
+}
+
 input::placeholder {
     color: #A1887F;
     font-weight: normal;
+}
+
+html[data-theme="dark"] input::placeholder {
+    color: #BCA799;
 }
 
 button {
@@ -87,6 +111,11 @@ button:hover {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
+html[data-theme="dark"] button {
+    color: #2B211F;
+    background: linear-gradient(135deg, #F0A56D 0%, #F8C089 100%);
+}
+
 button:active {
     transform: scale(0.98);
 }
@@ -106,24 +135,67 @@ button:active {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+html[data-theme="dark"] .message.success {
+    background-color: rgba(240, 165, 109, 0.18);
+    color: #F4EBE2;
+}
+
 .message.error {
     background-color: #FFCDD2;
     color: #C62828;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+html[data-theme="dark"] .message.error {
+    background-color: rgba(198, 40, 40, 0.2);
+    color: #FFD9DB;
+}
+
 @media (max-width: 600px) {
+    body {
+        padding: 14px;
+        align-items: stretch;
+    }
+
     main {
-        padding: 30px 35px;
+        margin: auto;
+        padding: 28px 22px;
+        border-radius: 24px;
     }
 
     h1 {
-        font-size: 24px;
+        font-size: 22px;
+        margin-bottom: 22px;
     }
 
     input,
     button {
-        padding: 12px 20px;
+        padding: 14px 18px;
         font-size: 16px;
+    }
+
+    .message {
+        margin-top: 18px;
+        border-radius: 20px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 10px;
+    }
+
+    main {
+        padding: 24px 18px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    input::placeholder {
+        font-size: 15px;
     }
 }

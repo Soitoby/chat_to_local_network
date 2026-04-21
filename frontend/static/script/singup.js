@@ -38,7 +38,7 @@ function submitName() {
 
     // Успешная отправка
     messageDiv.className = 'message success';
-    messageDiv.textContent = `✅ Добро пожаловать, ${name}! ☕`;
+    messageDiv.textContent = `Добро пожаловать, ${name}!`;
 
     // Очищаем поле ввода (опционально)
     // nameInput.value = '';
@@ -48,7 +48,7 @@ function submitName() {
 
     // Пример отправки на сервер (раскомментируйте если нужно)
 
-    fetch('http://0.0.0.0:9999', {
+    fetch('/register_user', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -58,6 +58,7 @@ function submitName() {
     .then(response => response.json())
     .then(data => {
         console.log('Успех:', data);
+        window.location.href = '/chats';
     })
     .catch(error => {
         console.error('Ошибка:', error);

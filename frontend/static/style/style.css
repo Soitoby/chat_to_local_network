@@ -1,3 +1,49 @@
-body{
-    background: linear-gradient(135deg, #F5E6D3 0%, #E8D5B7 50%, #DDC8A8 100%);
+:root {
+    --page-bg:
+        radial-gradient(circle at top left, rgba(255, 247, 239, 0.94), transparent 32%),
+        linear-gradient(135deg, #F5E6D3 0%, #E8D5B7 50%, #DDC8A8 100%);
+    --text-color: #2B211F;
+    --toggle-bg: rgba(255, 248, 241, 0.72);
+    --toggle-border: rgba(63, 46, 42, 0.12);
+}
+
+html[data-theme="dark"] {
+    --page-bg:
+        radial-gradient(circle at top left, rgba(92, 61, 45, 0.18), transparent 32%),
+        linear-gradient(135deg, #171311 0%, #241B18 50%, #322521 100%);
+    --text-color: #F4EBE2;
+    --toggle-bg: rgba(29, 23, 21, 0.8);
+    --toggle-border: rgba(255, 240, 227, 0.14);
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-color);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    z-index: 20;
+}
+
+@media (max-width: 600px) {
+    .theme-toggle {
+        top: 12px;
+        right: 12px;
+        width: 42px;
+        height: 42px;
+    }
 }

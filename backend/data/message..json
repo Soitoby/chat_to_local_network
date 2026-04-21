@@ -1,7 +1,17 @@
-{
-    "Ilia":{
-        "message": "hello",
-        "time": "2024-06-01T12:00:00Z"
-    }
-    
-}
+[
+  {
+    "user": "Ilia",
+    "text": "hello",
+    "time": "2024-06-01T12:00:00Z"
+  },
+  {
+    "user": "macbook",
+    "text": "hi",
+    "time": "7:44:14 PM"
+  },
+  {
+    "user": "Iphone",
+    "text": "Heee",
+    "time": "7:45:49 PM"
+  }
+]

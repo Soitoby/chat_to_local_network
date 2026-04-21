@@ -12,5 +12,4 @@ build
 *.env
 .env.*
 venv/**/*
-*/logging/
-*./logging
+logging/
